@@ -21,6 +21,11 @@
   to = "/standards.html"
   status = 200
 
+[[redirects]]
+  from = "/house"
+  to = "https://alecbowmanclarke.com/worlds/features/the-house-that-burned-down-in-the-rain/"
+  status = 302
+
 [[headers]]
   for = "/*.svg"
   [headers.values]

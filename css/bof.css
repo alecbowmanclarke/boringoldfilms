@@ -1,4 +1,4 @@
-/* BORING OLD FILMS / Identity layer. Original MO layouts retained below. */
+/* BORING OLD FILMS / Identity layer. */
 :root{--bof-blue:#244B73;--bof-bone:#F0EEE8;--ink:#132839;--line:#c8d0d4}
 html,body{background:var(--bof-bone);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
 .site-head{border-top:0;border-bottom:1px solid var(--bof-blue);height:112px;align-items:center;padding:16px clamp(20px,3.2vw,56px)}
@@ -39,4 +39,35 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bof-blue);outline-o
   .bof-home__primary{max-width:100%}
   .bof-home__convergence{max-height:none}
   .bof-home__wordmark{max-width:none;margin:0}
+}
+
+
+/* The production notice shares the baseline of the operations reference. */
+.bof-production {
+  position:absolute;
+  left:clamp(20px,3.2vw,56px);
+  bottom:14px;
+  display:flex;
+  align-items:baseline;
+  gap:1.05em;
+  color:var(--bof-blue);
+  font:400 12px/1.25 Arial,Helvetica,sans-serif;
+  letter-spacing:.1em;
+  text-decoration:none;
+}
+.bof-production::after {content:"";position:absolute;inset:-15px -2px}
+.bof-production strong {font-weight:700;letter-spacing:.064em}
+.bof-production strong::before {content:"/";margin-right:1.05em;font-weight:400}
+.bof-production:hover strong,.bof-production:focus-visible strong {text-decoration:underline;text-underline-offset:.27em}
+@media(max-width:860px) {
+  .bof-home {flex-direction:column;padding-bottom:64px}
+  .bof-home__identity {display:flex;flex-direction:column;flex:1;justify-content:center}
+  .bof-home__primary {width:100%;margin:0 auto}
+  .bof-production {
+    position:relative;inset:auto;margin-top:32px;
+    display:grid;justify-items:center;text-align:center;
+    gap:.26em;font-size:11px;line-height:1.55
+  }
+  .bof-production strong {font-size:12px;text-wrap:balance}
+  .bof-production strong::before {content:none}
 }
