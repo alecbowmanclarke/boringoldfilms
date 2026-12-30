@@ -1,0 +1,83 @@
+:root {
+  color-scheme:dark;
+  --paper:#f0eee8;
+  --quiet:#abaeae;
+  --gutter:clamp(18px,2.6vw,46px);
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --bar:64px;
+  background:#0c0d0e;
+  color:var(--paper);
+  font-family:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body {margin:0;padding:0 var(--gutter);padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right))}
+a,button {color:inherit;touch-action:manipulation}
+a {text-decoration:none}
+button {border:0;background:transparent;cursor:pointer;padding:0;font:inherit}
+:is(button,a):focus-visible {outline:2px solid var(--paper);outline-offset:2px}
+header {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:15px;padding:calc(16px + env(safe-area-inset-top)) 0 16px}
+h1,p,figure {margin:0}
+.title {text-align:center}
+h1 {font-size:clamp(14px,1.15vw,20px);letter-spacing:.038em;line-height:1.18;text-wrap:balance}
+.title p {margin-top:6px;font:12px/1.2 var(--mono);color:var(--quiet)}
+.title p span::before {content:" / ";white-space:pre}
+.work,.brand {display:flex;align-items:center;gap:.8em;min-height:44px;justify-self:start;font-size:11px;font-weight:bold;letter-spacing:.12em}
+.work span {font:20px/1 Arial,sans-serif;transform:translateY(-1px)}
+.brand {justify-self:end;font:12px var(--mono);letter-spacing:.04em}
+.brand svg {width:29px;height:26px;margin-left:5px}
+.work:hover,.brand:hover {text-decoration:underline;text-underline-offset:4px}
+figure {margin:0 auto 8vh}
+figure img {display:block;object-fit:contain;width:100%;height:auto;max-height:80vh}
+figcaption {color:var(--quiet);display:flex;gap:1.6em;align-items:center;font:12px/1.2 var(--mono);min-height:44px}
+figcaption>span {color:var(--paper)}
+time span {margin-left:.6em}
+body.ready {display:grid;height:100vh;height:100dvh;grid-template-rows:auto minmax(0,1fr) calc(var(--bar) + env(safe-area-inset-bottom))}
+.ready main {min-height:0;position:relative;touch-action:pan-y pinch-zoom}
+.ready figure {height:100%;margin:0}
+.ready figure img {height:100%;max-height:none;user-select:none;-webkit-user-drag:none}
+.ready figcaption {position:absolute;top:100%;left:0;height:var(--bar)}
+footer {display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,2.6vw,44px);padding-bottom:env(safe-area-inset-bottom);pointer-events:none}
+nav,.expand {display:flex;align-items:center;pointer-events:auto}
+nav {gap:clamp(6px,1vw,16px)}
+button {display:grid;place-items:center;width:44px;height:44px}
+nav button {font:24px/1 Arial,sans-serif}
+button:hover {background:#ffffff12}
+.count {font:12px/1 var(--mono);letter-spacing:.05em;white-space:nowrap}
+.expand {justify-content:center;color:var(--quiet)}
+.expand:where(:hover,[aria-pressed="true"]) {color:var(--paper)}
+.announcement {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px) {
+  :root {--bar:76px;--gutter:14px}
+  header {grid-template-columns:auto 1fr auto;gap:4px 8px;padding:env(safe-area-inset-top) 0 14px}
+  .brand {grid-column:3;grid-row:1;font-size:10px}
+  .brand svg {width:22px;height:20px}
+  .title {grid-column:1/-1;grid-row:2}
+  .title p {font-size:11px}
+  h1 {font-size:14px;max-width:34em;margin-inline:auto}
+  figcaption {font-size:10px;align-items:flex-start;justify-content:center;flex-direction:column;gap:4px}
+  footer {gap:5px}
+  nav {gap:3px}
+  nav button {width:42px}
+  .count {font-size:11px}
+  .expand {width:36px}
+}
+@media(max-width:389px) {
+  :root {--gutter:10px}
+  .ready figcaption {gap:3px}
+  time span {display:block;margin:3px 0 0}
+  .count {font-size:10px}
+  footer {gap:0}
+  nav {gap:0}
+}
+@media(max-height:540px) and (orientation:landscape) {
+  :root {--bar:44px}
+  header {display:grid;grid-template-columns:1fr auto 1fr;padding:0;gap:6px}
+  h1 {font-size:clamp(10px,1.65vw,13px)}
+  .brand,.title,.work {grid-row:1}
+  .title {grid-column:2}
+  .title p,.brand span {display:none}
+  .brand {grid-column:3}
+  .brand svg {width:24px}
+  figcaption {font-size:10px;flex-direction:row;gap:1.2em;align-items:center}
+}
